@@ -1,0 +1,39 @@
+[project]
+name = "ma_pipeline"
+version = "0.1.0"
+description = "Dagster OSS pipeline for M&A transaction data — ingest → stage → model."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "dagster>=1.13.0,<2.0",
+    "dagster-webserver>=1.13.0,<2.0",
+    "dagster-duckdb>=0.29.0,<1.0",
+    "dagster-duckdb-pandas>=0.29.0,<1.0",
+    "duckdb>=1.0,<2.0",
+    "pandas>=2.2,<3.0",
+    "pandera>=0.20,<1.0",
+    "yfinance>=0.2,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.dagster]
+module_name = "ma_pipeline.definitions"
+code_location_name = "ma_pipeline"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

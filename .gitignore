@@ -1,0 +1,10 @@
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+.env
+warehouse.duckdb
+warehouse.duckdb.wal
+.tmp_dagster_home_*/
+src/*.egg-info/

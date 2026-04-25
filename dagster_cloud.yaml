@@ -1,0 +1,19 @@
+# Dagster+ deployment configuration.
+#
+# No code changes required to deploy — all assets, checks, jobs, schedules,
+# and sensors are OSS-compatible and run as-is on Dagster+.
+#
+# Before setting DAGSTER_ENV=prod, swap ProductionWarehouseStub in
+# resources/__init__.py for the appropriate IO manager (Snowflake, BigQuery,
+# Databricks). The asset code does not change.
+#
+# RBAC: assign the Launcher role to developers who need re-materialization
+# access — Dagster+ Settings → Users.
+
+locations:
+  - location_name: ma_pipeline
+    code_source:
+      python_file: src/ma_pipeline/definitions.py
+    # Uncomment if deploying via Docker image:
+    # image: your-registry/ma_pipeline:latest
+    working_directory: .
